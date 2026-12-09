@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-
 import '../models/drink_entry.dart';
 
 class WeeklyScreen extends StatelessWidget {
   final List<DrinkEntry> drinks;
   final int dailyGoal;
+
   const WeeklyScreen({
     super.key,
     required this.drinks,
@@ -14,11 +14,9 @@ class WeeklyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     DateTime now = DateTime.now();
-    DateTime monday = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    ).subtract(Duration(days: now.weekday - 1));
+    DateTime monday = DateTime(now.year, now.month, now.day)
+        .subtract(Duration(days: now.weekday - 1));
+
     List<int> amounts = [];
     for (int i = 0; i < 7; i++) {
       DateTime day = monday.add(Duration(days: i));
@@ -32,6 +30,7 @@ class WeeklyScreen extends StatelessWidget {
       }
       amounts.add(total);
     }
+
     int weeklyTotal = amounts.fold(0, (sum, value) => sum + value);
     int bestDay = amounts.reduce((a, b) => a > b ? a : b);
     int daysReached = amounts.where((value) => value >= dailyGoal).length;
@@ -41,13 +40,13 @@ class WeeklyScreen extends StatelessWidget {
     const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
             'Weekly Recap',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           Text(
             '$startDate - $endDate',
@@ -56,27 +55,26 @@ class WeeklyScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${(weeklyTotal / 1000).toStringAsFixed(2)} L',
-            style: const TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
           ),
           const Text(
             'Total water intake',
             style: TextStyle(color: Colors.black54),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 18),
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
             decoration: BoxDecoration(
               color: const Color(0xFFE1E1E1),
               borderRadius: BorderRadius.circular(18),
             ),
             child: SizedBox(
-              height: 220,
+              height: 210,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: List.generate(7, (index) {
                   double height =
-                      (amounts[index] / dailyGoal).clamp(0.0, 1.0).toDouble() *
-                      130;
+                      (amounts[index] / dailyGoal).clamp(0.0, 1.0).toDouble() * 125;
                   return Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -85,11 +83,10 @@ class WeeklyScreen extends StatelessWidget {
                           (amounts[index] / 1000).toStringAsFixed(1),
                           style: const TextStyle(fontSize: 10),
                         ),
-
                         const SizedBox(height: 5),
                         Container(
-                          height: 140,
-                          width: 24,
+                          height: 136,
+                          width: 22,
                           alignment: Alignment.bottomCenter,
                           decoration: BoxDecoration(
                             color: const Color(0xFFF3F3F3),
@@ -115,7 +112,7 @@ class WeeklyScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           Row(
             children: [
               Expanded(
@@ -125,7 +122,7 @@ class WeeklyScreen extends StatelessWidget {
                   Icons.water_drop_outlined,
                 ),
               ),
-              const SizedBox(width: 9),
+              const SizedBox(width: 8),
               Expanded(
                 child: statCard(
                   'Best day',
@@ -133,7 +130,7 @@ class WeeklyScreen extends StatelessWidget {
                   Icons.star_border,
                 ),
               ),
-              const SizedBox(width: 9),
+              const SizedBox(width: 8),
               Expanded(
                 child: statCard(
                   'Goal hit',
@@ -143,9 +140,9 @@ class WeeklyScreen extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           Container(
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: const Color(0xFFE1E1E1),
               borderRadius: BorderRadius.circular(18),
@@ -157,9 +154,9 @@ class WeeklyScreen extends StatelessWidget {
                   'Weekly Goal Completion',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
                 LinearProgressIndicator(
-                  value: (weeklyTotal / (dailyGoal * 7)).clamp(0.0, 1.0),
+                  value: (weeklyTotal / (dailyGoal * 7)).clamp(0.0, 1.0).toDouble(),
                   backgroundColor: Colors.white,
                   color: const Color(0xFF83AFE9),
                   minHeight: 12,
@@ -172,7 +169,7 @@ class WeeklyScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
           const Center(
             child: Text(
               '“Stay hydrated, stay on track”',
@@ -194,13 +191,14 @@ class WeeklyScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(icon, size: 24),
+          Icon(icon, size: 22),
           const SizedBox(height: 6),
-          Text(title, style: const TextStyle(fontSize: 11)),
+          Text(title, style: const TextStyle(fontSize: 10.5)),
           const SizedBox(height: 3),
           Text(
             value,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
           ),
         ],
       ),
